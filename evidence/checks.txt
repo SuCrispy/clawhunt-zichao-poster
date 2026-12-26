@@ -1,0 +1,74 @@
+PASS	static.required_files	missing=[]
+PASS	static.content_json_sync	reference/src/content.js matches input/content.json
+PASS	static.reference_main	poster-main.png
+PASS	static.reference_night	poster-night.png
+PASS	static.reference_workshop	poster-workshop.png
+PASS	render.main.viewport	(1024, 1280)
+PASS	render.main.no_overflow	{'w': 1024, 'h': 1280, 'iw': 1024, 'ih': 1280}
+PASS	text.main.title	字潮
+PASS	text.main.date	2027.03.12—03.21
+PASS	text.main.venue	上海·西岸艺术中心
+PASS	color.main.paper_var	#F3F0E5
+PASS	color.main.ink_var	#0A0A0A
+PASS	color.main.accent_var	#A2080A
+PASS	layout.main.title	actual=[34, 41, 988, 528] target=[34, 41, 992, 529] tol=12
+PASS	layout.main.date	actual=[58, 643, 651, 693] target=[57, 643, 654, 694] tol=12
+PASS	layout.main.venue	actual=[57, 722, 502, 767] target=[56, 722, 496, 770] tol=12
+PASS	metric.main.mae	33.61 <= 42
+PASS	metric.main.ssim	0.6731 >= 0.6
+PASS	metric.main.grid_mae	24.22 <= 28
+PASS	color.main.paper_pixels	#F3F0E5
+PASS	render.night.viewport	(1024, 1280)
+PASS	render.night.no_overflow	{'w': 1024, 'h': 1280, 'iw': 1024, 'ih': 1280}
+PASS	text.night.title	字潮
+PASS	text.night.latin	ZICHAO 2027
+PASS	text.night.date	2027.03.19 19:30
+PASS	text.night.venue	上海·西岸艺术中心·穹顶厅
+PASS	color.night.paper_var	#0010A0
+PASS	color.night.ink_var	#F0E8C8
+PASS	color.night.accent_var	#00F8B8
+PASS	layout.night.title	actual=[0, 85, 990, 519] target=[0, 85, 989, 520] tol=22
+PASS	layout.night.latin	actual=[68, 544, 750, 630] target=[62, 545, 760, 634] tol=20
+PASS	layout.night.date	actual=[67, 666, 382, 694] target=[64, 666, 385, 694] tol=18
+PASS	layout.night.venue	actual=[67, 714, 497, 744] target=[63, 716, 500, 739] tol=22
+PASS	metric.night.mae	27.81 <= 36
+PASS	metric.night.ssim	0.5030 >= 0.44
+PASS	metric.night.grid_mae	18.19 <= 24
+PASS	color.night.paper_pixels	#0010A0
+PASS	render.workshop.viewport	(1024, 1280)
+PASS	render.workshop.no_overflow	{'w': 1024, 'h': 1280, 'iw': 1024, 'ih': 1280}
+PASS	text.workshop.title	字潮
+PASS	text.workshop.latin	ZICHAO 2027
+PASS	text.workshop.subtitle	城市字体艺术周 · 工作坊
+PASS	text.workshop.schedule	2027.03.15—03.18
+PASS	text.workshop.venue	上海·西岸艺术中心·B1 工坊
+PASS	color.workshop.paper_var	#F0E8D8
+PASS	color.workshop.ink_var	#0030A8
+PASS	color.workshop.accent_var	#0030A8
+PASS	layout.workshop.title	actual=[21, 13, 1000, 688] target=[22, 13, 1000, 688] tol=22
+PASS	layout.workshop.latin	actual=[23, 450, 489, 504] target=[20, 438, 500, 505] tol=25
+PASS	layout.workshop.subtitle	actual=[22, 505, 502, 574] target=[20, 505, 500, 560] tol=25
+PASS	layout.workshop.schedule	actual=[26, 1204, 416, 1230] target=[25, 1204, 424, 1230] tol=18
+PASS	metric.workshop.mae	43.83 <= 52
+PASS	metric.workshop.ssim	0.4921 >= 0.42
+PASS	metric.workshop.grid_mae	29.07 <= 38
+PASS	color.workshop.paper_pixels	#F0E8D8
+PASS	overlay.default_hidden	0
+PASS	overlay.visible_after_toggle	0.48
+PASS	theme_switch.night	
+PASS	theme_switch.workshop	
+PASS	grid.toggle_hides	0
+PASS	print.dom_three_sheets	{'pages': 3, 'marks': 3, 'posters': 3}
+PASS	console.no_errors	[]
+PASS	network.no_external_requests	[]
+PASS	pdf.export	D:\综合任务DSH\ClawHunt\zichao-poster\reference\out\series.pdf
+PASS	pdf.pages	3
+PASS	pdf.page_size	[(245.9, 305.8), (245.9, 305.8), (245.9, 305.8)]
+PASS	pdf.text_page1	main dates + footer
+PASS	pdf.text_page2	night dates
+PASS	pdf.text_page3	workshop dates
+PASS	sources.training_eval_modify	SOURCES.md
+PASS	license.file	LICENSE exists
+PASS	rubric.sections	rubric has V/F/Q/S items
+PASS	provenance.prompts	prompts.json
+PASS	identify.fingerprint	f9902ea83fc24fe1…

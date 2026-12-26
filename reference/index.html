@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字潮 ZICHAO 2027 · 平面海报复刻</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">字</span>
+        <div class="brand-copy">
+          <strong>字潮 ZICHAO 2027</strong>
+          <span>城市字体艺术周 · 平面海报复刻 / 参考实现</span>
+        </div>
+      </div>
+      <nav class="theme-tabs" aria-label="海报主题">
+        <button type="button" class="theme-tab" data-theme="main">主海报</button>
+        <button type="button" class="theme-tab" data-theme="night">夜场</button>
+        <button type="button" class="theme-tab" data-theme="workshop">工作坊</button>
+      </nav>
+      <div class="toolbar">
+        <button type="button" class="tool-btn" id="gridToggle" aria-pressed="true">网格</button>
+        <button type="button" class="tool-btn" id="overlayToggle" aria-pressed="false">叠加参考</button>
+        <a class="tool-btn tool-link" href="out/series.pdf" target="_blank" rel="noopener">PDF</a>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="stage-wrap" id="stageWrap">
+        <div class="stage" id="stage">
+          <div class="poster" id="poster" data-theme="main" aria-label="字潮 ZICHAO 2027 海报"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="hint">
+      <span>参考实现 · 零依赖 HTML / CSS / JS</span>
+      <span>快捷键：1 主海报 · 2 夜场 · 3 工作坊 · G 网格 · O 叠加</span>
+    </footer>
+  </div>
+
+  <div id="printRoot" class="print-root" aria-hidden="true"></div>
+
+  <script src="src/content.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

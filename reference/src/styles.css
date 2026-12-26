@@ -1,0 +1,391 @@
+/* 字潮 ZICHAO 2027 · 参考实现样式
+ * 画布：1024×1280（4:5）。所有海报元素均由 HTML / CSS / SVG 绘制；
+ * input/reference/ 下的 MOSS 参考图只用于 overlay 对照与测试比较，不参与默认画面。
+ */
+
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("../assets/fonts/NotoSerifSC-Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("../assets/fonts/NotoSansSC-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("../assets/fonts/NotoSansSC-Bold.otf") format("opentype");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --ui-bg: #0e1014;
+  --ui-panel: #171a20;
+  --ui-line: #2a2e37;
+  --ui-text: #e9e6de;
+  --ui-muted: #9a978f;
+  --ui-accent: #ff5b3a;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+button { font: inherit; }
+a { color: inherit; }
+
+/* ---------- app shell ---------- */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #242833 0%, transparent 60%),
+    var(--ui-bg);
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 26px;
+  border-bottom: 1px solid var(--ui-line);
+  background: rgba(14, 16, 20, .86);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 9px;
+  display: grid; place-items: center;
+  background: #f0e8d8; color: #a2080a;
+  font-family: "Noto Serif SC", "SimSun", serif;
+  font-weight: 900; font-size: 25px; line-height: 1;
+  flex: 0 0 auto;
+}
+.brand-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.brand-copy strong { font-size: 14px; letter-spacing: .04em; font-weight: 700; white-space: nowrap; }
+.brand-copy span { font-size: 11px; color: var(--ui-muted); letter-spacing: .05em; white-space: nowrap; }
+.theme-tabs { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--ui-line); border-radius: 10px; background: #111419; }
+.theme-tab {
+  border: 0; background: transparent; color: var(--ui-muted);
+  padding: 7px 15px; border-radius: 7px; cursor: pointer;
+  font-size: 12px; letter-spacing: .05em; transition: .16s ease;
+}
+.theme-tab:hover { color: var(--ui-text); }
+.theme-tab[aria-selected="true"], .theme-tab.is-active {
+  background: #f0e8d8; color: #16130e; font-weight: 700;
+}
+.toolbar { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.tool-btn {
+  border: 1px solid var(--ui-line); background: #111419; color: var(--ui-muted);
+  padding: 7px 12px; border-radius: 8px; font-size: 12px; cursor: pointer;
+  text-decoration: none; letter-spacing: .04em; transition: .16s ease;
+}
+.tool-btn:hover { color: var(--ui-text); border-color: #3b414c; }
+.tool-btn[aria-pressed="true"] { background: #2b1c17; color: #ffb7a4; border-color: #5a3025; }
+.workspace {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 28px 24px 12px;
+  overflow: auto;
+}
+.stage-wrap { display: flex; justify-content: center; align-items: flex-start; }
+.stage {
+  width: 1024px; height: 1280px;
+  transform-origin: top left;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .55), 0 2px 0 rgba(255, 255, 255, .06) inset;
+}
+.hint {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 10px 26px 16px; color: #77746d; font-size: 11px; letter-spacing: .04em;
+}
+
+/* ---------- poster base ---------- */
+.poster {
+  position: relative;
+  width: 1024px; height: 1280px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  user-select: none;
+}
+.poster[data-theme="main"] {
+  --paper: #F3F0E5;
+  --ink: #0A0A0A;
+  --accent: #A2080A;
+  --grid-major: rgba(30, 26, 20, .17);
+  --grid-minor: rgba(30, 26, 20, .075);
+  --grain-opacity: .22;
+  --grain-blend: multiply;
+}
+.poster[data-theme="night"] {
+  --paper: #0010A0;
+  --ink: #F0E8C8;
+  --accent: #00F8B8;
+  --grid-major: rgba(150, 225, 255, .28);
+  --grid-minor: rgba(150, 225, 255, .12);
+  --grain-opacity: .16;
+  --grain-blend: soft-light;
+}
+.poster[data-theme="workshop"] {
+  --paper: #F0E8D8;
+  --ink: #0030A8;
+  --accent: #0030A8;
+  --grid-major: rgba(0, 48, 168, .24);
+  --grid-minor: rgba(0, 48, 168, .10);
+  --grain-opacity: .20;
+  --grain-blend: multiply;
+}
+.poster * { box-sizing: border-box; }
+.poster svg { display: block; }
+
+.grid { position: absolute; inset: 0; width: 1024px; height: 1280px; z-index: 1; pointer-events: none; }
+.grid .g-major { stroke: var(--grid-major); stroke-width: 1.2; fill: none; }
+.grid .g-minor { stroke: var(--grid-minor); stroke-width: 1; fill: none; stroke-dasharray: 2 7; }
+.poster.hide-grid .grid { opacity: 0; }
+
+.grain {
+  position: absolute; inset: 0; z-index: 40; pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+.overlay-ref {
+  position: absolute; inset: 0; width: 1024px; height: 1280px;
+  object-fit: cover; z-index: 60; opacity: 0; pointer-events: none;
+  transition: opacity .18s ease;
+}
+.poster.show-overlay .overlay-ref { opacity: .48; }
+
+/* ---------- shared type helpers ---------- */
+.serif {
+  font-family: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  font-weight: 900;
+}
+.sans {
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* =========================================================
+   MAIN · 主海报
+   ========================================================= */
+.main-title {
+  position: absolute; z-index: 5;
+  left: 22px; top: 46px;
+  display: flex; align-items: flex-start;
+  font-family: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  font-weight: 900;
+  font-size: 514px; line-height: .82;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transform: scaleX(.953);
+  transform-origin: top left;
+}
+.main-title .m-zi { color: var(--ink); }
+.main-title .m-chao { color: var(--accent); margin-left: 0; }
+
+.main-dates {
+  position: absolute; z-index: 5;
+  left: 55px; top: 631px;
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: 66px; line-height: 1;
+  letter-spacing: .005em; color: var(--ink);
+  white-space: nowrap;
+}
+.main-venue {
+  position: absolute; z-index: 5;
+  left: 54px; top: 718px;
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: 49px; line-height: 1;
+  letter-spacing: .025em; color: var(--ink);
+  white-space: nowrap;
+}
+.main-footer {
+  position: absolute; z-index: 5; bottom: 56px;
+  display: flex; flex-direction: column; gap: 3px;
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: 10px; line-height: 1.4;
+  letter-spacing: .08em; color: var(--ink);
+}
+.main-footer--left { left: 54px; }
+.main-footer--right { right: 54px; align-items: flex-end; text-align: right; }
+.main-footer span:last-child { font-weight: 400; font-size: 8px; letter-spacing: .1em; opacity: .82; }
+
+/* =========================================================
+   NIGHT · 夜场
+   ========================================================= */
+.night-title {
+  position: absolute; z-index: 5;
+  left: -13px; top: 95px;
+  display: flex; align-items: flex-start;
+  font-family: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  font-weight: 900;
+  font-size: 457px; line-height: .80;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transform: scaleX(1.113);
+  transform-origin: top left;
+}
+.night-title .n-zi { color: var(--accent); }
+.night-title .n-chao {
+  margin-left: 0;
+  background: linear-gradient(90deg, #F0E8C8 0 58%, #00F8B8 58% 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.night-latin {
+  position: absolute; z-index: 5;
+  left: 63px; top: 524px;
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900; font-size: 112px; line-height: 1;
+  letter-spacing: -.015em; color: var(--ink);
+  white-space: nowrap;
+}
+.night-dates {
+  position: absolute; z-index: 5;
+  left: 65px; top: 660px;
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: 38px; line-height: 1;
+  letter-spacing: .01em; color: var(--ink);
+  white-space: nowrap;
+}
+.night-venue {
+  position: absolute; z-index: 5;
+  left: 65px; top: 712px;
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: 33px; line-height: 1;
+  letter-spacing: .015em; color: var(--ink);
+  white-space: nowrap;
+}
+.night-art { position: absolute; inset: 0; z-index: 3; width: 1024px; height: 1280px; pointer-events: none; }
+.night-art .cream { fill: #F0E8C8; }
+.night-art .green { fill: #00F8B8; }
+.night-art .grad-cream { fill: url(#nightGradCream); }
+.night-art .grad-green { fill: url(#nightGradGreen); }
+.night-art .line { fill: none; stroke: rgba(240, 232, 200, .42); stroke-width: 1.4; }
+.night-art .line-thin { fill: none; stroke: rgba(240, 232, 200, .24); stroke-width: 1; }
+
+/* =========================================================
+   WORKSHOP · 工作坊
+   ========================================================= */
+.workshop-title {
+  position: absolute; z-index: 4;
+  left: 9px; top: 20px;
+  display: flex; align-items: flex-start;
+  font-family: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  font-weight: 900;
+  font-size: 711px; line-height: .82;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--ink);
+  transform: scaleX(.707);
+  transform-origin: top left;
+}
+.workshop-title .w-chao { margin-left: 0; }
+.workshop-band {
+  position: absolute; z-index: 6;
+  left: 0; top: 418px; width: 520px; height: 142px;
+  background: var(--paper);
+  padding: 20px 0 0 20px;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  color: var(--ink);
+}
+.workshop-latin {
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900; font-size: 73px; line-height: .96;
+  letter-spacing: .015em; white-space: nowrap;
+}
+.workshop-sub {
+  margin-top: 11px;
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: 41px; line-height: 1;
+  letter-spacing: .03em; white-space: nowrap;
+}
+.workshop-footer {
+  position: absolute; z-index: 7;
+  left: 24px; right: 24px; bottom: 48px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+  color: var(--ink);
+}
+.w-fleft, .w-fright { display: flex; flex-direction: column; gap: 7px; }
+.w-fright { align-items: flex-end; text-align: right; }
+.w-label {
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: 16px; line-height: 1;
+  letter-spacing: .08em;
+}
+.w-schedule {
+  display: flex; align-items: baseline; gap: 10px;
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900; font-size: 35px; line-height: 1;
+  letter-spacing: -.01em;
+}
+.w-schedule .w-note { font-weight: 700; font-size: 20px; letter-spacing: .04em; }
+.w-venue {
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: 16px; line-height: 1.2;
+  letter-spacing: .02em; white-space: nowrap;
+}
+.w-icon { width: 52px; height: 52px; flex: 0 0 auto; opacity: .95; }
+.w-icon svg { width: 100%; height: 100%; }
+
+/* ---------- export / print modes ---------- */
+body.export-mode { margin: 0; background: #000; overflow: hidden; }
+body.export-mode .topbar,
+body.export-mode .hint { display: none !important; }
+body.export-mode .app { min-height: 0; background: #000; }
+body.export-mode .workspace { padding: 0; display: block; overflow: hidden; }
+body.export-mode .stage-wrap { width: 1024px; height: 1280px; display: block; }
+body.export-mode .stage { transform: none !important; box-shadow: none; }
+body.export-mode .poster { box-shadow: none; }
+
+.print-root { display: none; }
+body.print-mode { margin: 0; background: #fff; }
+body.print-mode .app { display: none !important; }
+body.print-mode .print-root { display: block; }
+.print-page {
+  position: relative;
+  width: 246mm; height: 306mm;
+  overflow: hidden;
+  background: var(--paper);
+  page-break-after: always;
+  break-after: page;
+}
+.print-page:last-child { page-break-after: auto; break-after: auto; }
+.print-page .poster {
+  position: absolute; left: 3mm; top: 3mm;
+  transform: scale(0.8858267717);
+  transform-origin: top left;
+}
+.print-page .crop-marks { position: absolute; inset: 0; width: 246mm; height: 306mm; z-index: 80; pointer-events: none; }
+.print-page .crop-marks line { stroke: var(--ink); stroke-width: .25; }
+
+@page { size: 246mm 306mm; margin: 0; }
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .app { display: none !important; }
+  .print-root { display: block !important; }
+  .grain { display: none !important; }
+  /* Chromium's print path clips the lowest absolute element of the first
+     sheet in this transformed-page layout; lift it into the printable area
+     while keeping the screen preview at its reference position. */
+  .main-footer { top: 1140px; bottom: auto; }
+}
