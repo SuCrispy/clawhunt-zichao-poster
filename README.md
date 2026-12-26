@@ -4,6 +4,8 @@
 > 一单一道题：原始需求（R1→R2） + 输入素材（3 张 MOSS 参考海报 + 数据 + 设计规范） + 参考成品（零依赖 HTML/CSS/JS + 打印 PDF） + 可判定 rubric + 自动检查与证据 + 来源授权。
 
 - 仓库：<https://github.com/SuCrispy/clawhunt-zichao-poster>
+- 实时预览（GitHub Pages）：<https://sucrispy.github.io/clawhunt-zichao-poster/>
+- 参考实现直达：<https://sucrispy.github.io/clawhunt-zichao-poster/reference/index.html>
 - 参考页：`reference/index.html`
 - 打印 PDF：`reference/out/series.pdf`
 - 题目指纹：`python identify.py`
