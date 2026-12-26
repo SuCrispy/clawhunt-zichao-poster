@@ -48,6 +48,17 @@
         "M0 64H1024", "M0 192H1024", "M0 320H1024", "M0 448H1024", "M0 576H1024",
       ],
     },
+    forum: {
+      major: [
+        "M33 0V1280", "M511 0V1280", "M827 0V1280", "M991 0V1280",
+        "M0 33H1024", "M0 86H1024", "M0 164H1024", "M0 304H1024", "M0 399H1024", "M0 528H1024",
+        "M0 909H1024", "M0 1140H1024", "M0 1180H1024", "M0 1244H1024",
+      ],
+      minor: [
+        "M128 0V1280", "M256 0V1280", "M384 0V1280", "M640 0V1280", "M768 0V1280", "M896 0V1280",
+        "M0 128H1024", "M0 256H1024", "M0 384H1024", "M0 640H1024", "M0 768H1024", "M0 896H1024", "M0 1024H1024", "M0 1152H1024",
+      ],
+    },
   };
 
   function grid(themeId) {
@@ -62,15 +73,15 @@
     return `<img class="overlay-ref" data-role="overlay" src="../input/reference/poster-${themeId}.png" alt="" aria-hidden="true">`;
   }
 
-  function mainLayout(t, withOverlay) {
-    return `${grid("main")}
+  function mainLayout(t, withOverlay, themeId = "main") {
+    return `${grid(themeId)}
       <div class="grain" aria-hidden="true"></div>
       <div class="main-title" data-role="title"><span class="m-zi">${esc(t.title[0] || "")}</span><span class="m-chao">${esc(t.title.slice(1) || "")}</span></div>
       <div class="main-dates" data-role="dates">${esc(t.dates)}</div>
       <div class="main-venue" data-role="venue">${esc(t.venue)}</div>
       <div class="main-footer main-footer--left" data-role="footer-left"><span>${esc(t.footerLeft[0])}</span><span>${esc(t.footerLeft[1])}</span></div>
       <div class="main-footer main-footer--right" data-role="footer-right"><span>${esc(t.footerRight[0])}</span><span>${esc(t.footerRight[1])}</span></div>
-      ${withOverlay ? overlayImg("main") : ""}`;
+      ${withOverlay ? overlayImg(themeId) : ""}`;
   }
 
   function nightArt() {
@@ -141,7 +152,8 @@
   function layoutFor(t, withOverlay = true) {
     if (t.layout === "night") return nightLayout(t, withOverlay);
     if (t.layout === "workshop") return workshopLayout(t, withOverlay);
-    return mainLayout(t, withOverlay);
+    if (t.layout === "forum") return mainLayout(t, withOverlay, "forum");
+    return mainLayout(t, withOverlay, "main");
   }
 
   const themeById = (id) => DATA.themes.find((t) => t.id === id) || DATA.themes[0];
@@ -206,7 +218,21 @@
       <g stroke="${ink}" stroke-width="0.25" fill="none">
         <path d="M0 3H3M3 0V3M246 3H243M243 0V3M0 303H3M3 306V303M246 303H243M243 306V303"/>
       </g>
+      <g class="reg-mark" stroke="${ink}" stroke-width="0.22" fill="none">
+        <path d="M123 0.3V2.1M122.1 1.2H123.9M123 303.9V305.7M122.1 304.8H123.9M0.3 153V154.8M1.2 153.9H2.1M243.9 153V154.8M243.9 153.9H244.8"/>
+        <circle cx="123" cy="1.2" r="0.55"/><circle cx="123" cy="304.8" r="0.55"/>
+        <circle cx="1.2" cy="153.9" r="0.55"/><circle cx="244.8" cy="153.9" r="0.55"/>
+      </g>
     </svg>`;
+  }
+
+  function inkBar(t) {
+    return `<div class="ink-bar" aria-hidden="true">
+      <span class="swatch" style="background:${esc(t.paper)}" title="paper"></span>
+      <span class="swatch" style="background:${esc(t.ink)}" title="ink"></span>
+      <span class="swatch" style="background:${esc(t.accent)}" title="accent"></span>
+      <span class="overprint" style="background:${esc(t.accent)};color:${esc(t.ink)}">OP</span>
+    </div>`;
   }
 
   function renderPrint() {
@@ -215,6 +241,7 @@
       return `<section class="print-page" data-theme="${esc(t.id)}" style="--paper:${esc(t.paper)};--ink:${esc(t.ink)};background:${esc(t.paper)}">
         <div class="poster" data-theme="${esc(t.id)}">${layoutFor(t, false)}</div>
         ${cropMarks(t.ink)}
+        ${inkBar(t)}
       </section>`;
     }).join("");
     root.setAttribute("aria-hidden", "false");
@@ -234,6 +261,7 @@
     if (e.key === "1") setTheme("main");
     if (e.key === "2") setTheme("night");
     if (e.key === "3") setTheme("workshop");
+    if (e.key === "4") setTheme("forum");
     if (e.key === "g" || e.key === "G") setGrid(poster.classList.contains("hide-grid"));
     if (e.key === "o" || e.key === "O") setOverlay(!poster.classList.contains("show-overlay"));
   });

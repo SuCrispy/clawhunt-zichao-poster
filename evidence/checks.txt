@@ -3,6 +3,7 @@ PASS	static.content_json_sync	reference/src/content.js matches input/content.jso
 PASS	static.reference_main	poster-main.png
 PASS	static.reference_night	poster-night.png
 PASS	static.reference_workshop	poster-workshop.png
+PASS	static.reference_forum	poster-forum.png
 PASS	render.main.viewport	(1024, 1280)
 PASS	render.main.no_overflow	{'w': 1024, 'h': 1280, 'iw': 1024, 'ih': 1280}
 PASS	text.main.title	字潮
@@ -53,22 +54,48 @@ PASS	metric.workshop.mae	43.83 <= 52
 PASS	metric.workshop.ssim	0.4921 >= 0.42
 PASS	metric.workshop.grid_mae	29.07 <= 38
 PASS	color.workshop.paper_pixels	#F0E8D8
+PASS	render.forum.viewport	(1024, 1280)
+PASS	render.forum.no_overflow	{'w': 1024, 'h': 1280, 'iw': 1024, 'ih': 1280}
+PASS	text.forum.title	字潮
+PASS	text.forum.date	2027.03.20 14:00
+PASS	text.forum.venue	上海·西岸艺术中心·主论坛
+PASS	color.forum.paper_var	#0B2B22
+PASS	color.forum.ink_var	#F2E9D8
+PASS	color.forum.accent_var	#FF8A3D
+PASS	layout.forum.title	actual=[58, 152, 974, 739] target=[54, 151, 967, 726] tol=20
+PASS	layout.forum.date	actual=[50, 1100, 362, 1128] target=[47, 1105, 390, 1128] tol=30
+PASS	layout.forum.venue	actual=[50, 1141, 456, 1169] target=[47, 1145, 456, 1169] tol=30
+PASS	metric.forum.mae	40.71 <= 55
+PASS	metric.forum.ssim	0.5160 >= 0.45
+PASS	metric.forum.grid_mae	30.53 <= 36
+PASS	color.forum.paper_pixels	#0B2B22
 PASS	overlay.default_hidden	0
 PASS	overlay.visible_after_toggle	0.48
 PASS	theme_switch.night	
 PASS	theme_switch.workshop	
+PASS	theme_switch.forum	
+PASS	theme_switch.keyboard_4	
 PASS	grid.toggle_hides	0
-PASS	print.dom_three_sheets	{'pages': 3, 'marks': 3, 'posters': 3}
+PASS	print.dom_four_sheets	{'pages': 4, 'marks': 4, 'posters': 4, 'inkbars': 4, 'regs': 4, 'overprints': 4, 'themes': ['main', 'night', 'workshop', 'forum']}
+PASS	print.registration_marks	4
+PASS	print.ink_bar	inkbars=4 overprints=4
 PASS	console.no_errors	[]
 PASS	network.no_external_requests	[]
-PASS	pdf.export	D:\综合任务DSH\ClawHunt\zichao-poster\reference\out\series.pdf
-PASS	pdf.pages	3
-PASS	pdf.page_size	[(245.9, 305.8), (245.9, 305.8), (245.9, 305.8)]
+PASS	pdf.export	D:\综合任务DSH\ClawHunt\zichao-poster-expert\reference\out\series.pdf
+PASS	pdf.pages	4
+PASS	pdf.page_size	[(245.9, 305.8), (245.9, 305.8), (245.9, 305.8), (245.9, 305.8)]
 PASS	pdf.text_page1	main dates + footer
 PASS	pdf.text_page2	night dates
 PASS	pdf.text_page3	workshop dates
+PASS	pdf.text_page4	forum dates
 PASS	sources.training_eval_modify	SOURCES.md
 PASS	license.file	LICENSE exists
 PASS	rubric.sections	rubric has V/F/Q/S items
 PASS	provenance.prompts	prompts.json
-PASS	identify.fingerprint	f9902ea83fc24fe1…
+PASS	a11y.reduced_motion_css	reduced-motion media query
+PASS	a11y.focus_visible_css	focus-visible styles
+PASS	a11y.tab_roles	4 tabs with tab roles
+PASS	expert.forum_reference	4th MOSS reference
+PASS	expert.ink_bar_css	spot/overprint ink bar CSS
+PASS	expert.registration_css	registration marks in print DOM
+PASS	identify.fingerprint	381ba773f8c5aec5…

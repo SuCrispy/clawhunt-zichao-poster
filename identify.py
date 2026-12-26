@@ -3,7 +3,7 @@
 """Print a stable fingerprint for this task package.
 
 The fingerprint combines the semantic content (content.json), the reference
-brief, and the three MOSS reference images. It is meant for cross-task
+brief, and the four MOSS reference images. It is meant for cross-task
 deduplication: a different topic, copy, or reference design produces a
 different fingerprint.
 
@@ -53,7 +53,7 @@ def main() -> None:
     ).hexdigest()
 
     refs = {}
-    for name in ["poster-main.png", "poster-night.png", "poster-workshop.png"]:
+    for name in ["poster-main.png", "poster-night.png", "poster-workshop.png", "poster-forum.png"]:
         p = ROOT / "input" / "reference" / name
         refs[name] = sha256_file(p) if p.exists() else None
 

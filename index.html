@@ -41,37 +41,37 @@
 </head>
 <body>
   <main class="wrap">
-    <div class="eyebrow">ClawHunt B1 Visual Coding · 参考设计复刻 · 平面海报复刻（困难）</div>
-    <h1>字潮 ZICHAO 2027<small>城市字体艺术周 · 三海报系列「参考设计 → 代码复刻」题包</small></h1>
+    <div class="eyebrow">ClawHunt B1 Visual Coding · 参考设计复刻 · 平面海报复刻（专家）</div>
+    <h1>字潮 ZICHAO 2027<small>城市字体艺术周 · 四海报系列「参考设计 → 代码复刻」专家版题包</small></h1>
     <p class="lead">
       一单一道题：MOSS-Image 生成的参考稿是输入素材，零依赖 HTML / CSS / JS 重绘是参考成品，
-      配齐 R1→R2 原始需求、设计规范、可判定 rubric、自动检查证据与 AI 训练/评测/改写授权。
+      配齐 R1→R3 原始需求、设计规范、可判定 rubric、≥90 项自动检查证据、可访问性与 AI 训练/评测/改写授权。
       所有品牌、活动、人物与数据均为虚构。
     </p>
 
     <div class="actions">
-      <a class="btn primary" href="reference/index.html">打开参考实现（实时预览）</a>
-      <a class="btn" href="reference/out/series.pdf">下载 3 页印刷 PDF</a>
-      <a class="btn" href="https://github.com/SuCrispy/clawhunt-zichao-poster">GitHub 仓库</a>
+      <a class="btn primary" href="reference/index.html">打开参考实现（本地/分支预览）</a>
+      <a class="btn" href="reference/out/series.pdf">下载 4 页印刷 PDF</a>
+      <a class="btn" href="https://github.com/SuCrispy/clawhunt-zichao-poster/tree/expert">GitHub · expert 分支</a>
     </div>
 
     <div class="card">
-      <h2>三张海报</h2>
-      <img class="contact" src="evidence/contact-sheet.png" alt="主海报 / 夜场 / 工作坊 并排联系表">
-      <p class="meta">1024×1280 · main / night / workshop · 参考实现截图（evidence/screenshots/）</p>
+      <h2>四张海报</h2>
+      <img class="contact" src="evidence/contact-sheet.png" alt="主海报 / 夜场 / 工作坊 / 论坛 并排联系表">
+      <p class="meta">1024×1280 · main / night / workshop / forum · 参考实现截图（evidence/screenshots/）</p>
     </div>
 
     <div class="card">
       <h2>题包入口</h2>
       <div class="grid">
         <a class="tile" href="reference/index.html"><b>参考实现</b><span>主题切换 · overlay · 网格 · PDF 链接</span></a>
-        <a class="tile" href="evidence/checks.txt"><b>自动检查</b><span>evidence/checks.txt · 74/74 通过</span></a>
+        <a class="tile" href="evidence/checks.txt"><b>自动检查</b><span>evidence/checks.txt · 101/101 通过</span></a>
         <a class="tile" href="evidence/metrics.json"><b>量化指标</b><span>MAE / SSIM / 网格误差 / 关键外框</span></a>
-        <a class="tile" href="reference/out/series.pdf"><b>打印 PDF</b><span>3 页 · 240×300 mm + 3 mm 出血</span></a>
-        <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-poster/blob/main/TASK.md"><b>原始需求</b><span>R1 → R2 · 交付 · 验收 · 授权</span></a>
-        <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-poster/blob/main/rubric.md"><b>验收 rubric</b><span>V/F/Q/S · 逐项是/否 + 测试名</span></a>
-        <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-poster/blob/main/SOURCES.md"><b>来源与授权</b><span>MOSS / 字体 / 代码 / 训练评测改写</span></a>
-        <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-poster/blob/main/input/design-brief.md"><b>设计规范</b><span>版式、栅格、颜色、打印规格</span></a>
+        <a class="tile" href="reference/out/series.pdf"><b>打印 PDF</b><span>4 页 · 240×300 mm + 3 mm 出血 + 套准/ink bar</span></a>
+        <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-poster/blob/expert/TASK.md"><b>原始需求</b><span>R1 → R3 · 专家档 · 交付 · 验收 · 授权</span></a>
+        <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-poster/blob/expert/rubric.md"><b>验收 rubric</b><span>V/F/Q/S · 逐项是/否 + 测试名</span></a>
+        <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-poster/blob/expert/SOURCES.md"><b>来源与授权</b><span>MOSS / 字体 / 代码 / 训练评测改写</span></a>
+        <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-poster/blob/expert/input/design-brief.md"><b>设计规范</b><span>版式、栅格、颜色、打印/可访问性规格</span></a>
       </div>
       <p class="meta">本地运行：打开 <code>reference/index.html</code>，或 <code>python -m http.server</code> 后访问 <code>/reference/index.html</code>。</p>
     </div>
@@ -79,8 +79,8 @@
     <div class="card">
       <h2>实测</h2>
       <p class="meta">
-        参考实现：<code>main</code> MAE 33.61 / SSIM 0.6731；<code>night</code> 27.81 / 0.5030；<code>workshop</code> 43.83 / 0.4921；
-        自动检查 74/74 通过；PDF 3 页、页面 246×306 mm。详见 <a href="evidence/checks.txt">checks.txt</a> 与 <a href="evidence/metrics.json">metrics.json</a>。
+        参考实现：<code>main</code> MAE 33.61 / SSIM 0.6731；<code>night</code> 27.81 / 0.5030；<code>workshop</code> 43.83 / 0.4921；<code>forum</code> 40.71 / 0.5160；
+        自动检查 101/101 通过；PDF 4 页、页面 246×306 mm。详见 <a href="evidence/checks.txt">checks.txt</a> 与 <a href="evidence/metrics.json">metrics.json</a>。
       </p>
     </div>
 

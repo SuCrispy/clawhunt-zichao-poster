@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Export the three-poster series to a print-ready PDF.
+"""Export the four-poster expert series to a print-ready PDF.
 
 Uses the local Chromium/Edge that Playwright can launch. The page itself is
 zero-dependency; this script only drives the browser and prints.
 
 Page format (defined in reference/src/styles.css):
   - 246 x 306 mm sheet = 240 x 300 mm trim + 3 mm bleed on each side
-  - crop marks at the four trim corners
-  - three pages: main / night / workshop
+  - crop marks at the four trim corners + registration marks
+  - four pages: main / night / workshop / forum
 """
 from __future__ import annotations
 

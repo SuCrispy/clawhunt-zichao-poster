@@ -97,6 +97,10 @@ a { color: inherit; }
 }
 .tool-btn:hover { color: var(--ui-text); border-color: #3b414c; }
 .tool-btn[aria-pressed="true"] { background: #2b1c17; color: #ffb7a4; border-color: #5a3025; }
+button:focus-visible, a:focus-visible, .theme-tab:focus-visible, .tool-btn:focus-visible {
+  outline: 2px solid #ffb7a4;
+  outline-offset: 3px;
+}
 .workspace {
   flex: 1;
   display: flex;
@@ -152,6 +156,15 @@ a { color: inherit; }
   --grid-minor: rgba(0, 48, 168, .10);
   --grain-opacity: .20;
   --grain-blend: multiply;
+}
+.poster[data-theme="forum"] {
+  --paper: #0B2B22;
+  --ink: #F2E9D8;
+  --accent: #FF8A3D;
+  --grid-major: rgba(242, 233, 216, .22);
+  --grid-minor: rgba(242, 233, 216, .09);
+  --grain-opacity: .18;
+  --grain-blend: soft-light;
 }
 .poster * { box-sizing: border-box; }
 .poster svg { display: block; }
@@ -228,6 +241,32 @@ a { color: inherit; }
 .main-footer--left { left: 54px; }
 .main-footer--right { right: 54px; align-items: flex-end; text-align: right; }
 .main-footer span:last-child { font-weight: 400; font-size: 8px; letter-spacing: .1em; opacity: .82; }
+
+/* =========================================================
+   FORUM · 论坛（专家版第 4 张）
+   采用主版式骨架，但用几何无衬线标题、底部信息与深墨绿配色；
+   参考稿无页脚，故本主题隐藏页脚。
+   ========================================================= */
+.poster[data-theme="forum"] .main-title {
+  font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900;
+  font-size: 692px;
+  line-height: .82;
+  letter-spacing: -.01em;
+  left: 26px; top: 157px;
+  transform: scaleX(.71);
+  transform-origin: top left;
+}
+.poster[data-theme="forum"] .main-dates {
+  left: 48px; top: 1094px;
+  font-size: 38px; letter-spacing: .005em;
+}
+.poster[data-theme="forum"] .main-venue {
+  left: 48px; top: 1138px;
+  font-size: 31px; letter-spacing: .02em;
+}
+.poster[data-theme="forum"] .main-footer { display: none; }
+.poster[data-theme="forum"] .grain { opacity: var(--grain-opacity); }
 
 /* =========================================================
    NIGHT · 夜场
@@ -377,6 +416,30 @@ body.print-mode .print-root { display: block; }
 }
 .print-page .crop-marks { position: absolute; inset: 0; width: 246mm; height: 306mm; z-index: 80; pointer-events: none; }
 .print-page .crop-marks line { stroke: var(--ink); stroke-width: .25; }
+.print-page .ink-bar {
+  position: absolute; z-index: 90; top: .3mm; left: 8mm;
+  display: flex; gap: .8mm; align-items: center;
+}
+.print-page .ink-bar .swatch {
+  width: 2.2mm; height: 2.2mm; display: block;
+  border: .1mm solid rgba(255, 255, 255, .35);
+}
+.print-page .ink-bar .overprint {
+  width: 4.8mm; height: 2.2mm; display: grid; place-items: center;
+  font-family: "Noto Sans SC", Arial, sans-serif;
+  font-size: 1.6mm; font-weight: 700; letter-spacing: .02em;
+  line-height: 1; border: .1mm solid rgba(255, 255, 255, .35);
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 @page { size: 246mm 306mm; margin: 0; }
 @media print {
@@ -388,4 +451,7 @@ body.print-mode .print-root { display: block; }
      sheet in this transformed-page layout; lift it into the printable area
      while keeping the screen preview at its reference position. */
   .main-footer { top: 1140px; bottom: auto; }
+  /* Same Chromium clipping guard for the workshop sheet when the expert
+     edition adds a fourth page behind it. */
+  .workshop-footer { top: 1060px; bottom: auto; }
 }
