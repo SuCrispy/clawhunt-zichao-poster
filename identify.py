@@ -28,6 +28,12 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def sha256_text_normalized(path: Path) -> str:
+    """Hash a UTF-8 text file with LF normalized, so CRLF checkouts match."""
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--json", action="store_true", help="print only JSON")
@@ -54,7 +60,7 @@ def main() -> None:
     refs_hash = hashlib.sha256(
         json.dumps(refs, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
-    brief_hash = sha256_file(ROOT / "input" / "design-brief.md")
+    brief_hash = sha256_text_normalized(ROOT / "input" / "design-brief.md")
     fingerprint = hashlib.sha256(f"{semantic_hash}:{refs_hash}:{brief_hash}".encode("utf-8")).hexdigest()
 
     out = {
